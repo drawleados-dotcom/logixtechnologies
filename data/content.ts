@@ -1,186 +1,254 @@
-import { routes } from "@/lib/links";
+/**
+ * All copy for the static Logixa landing page.
+ * Facts come from logixa.drawlead.com (home, for-*, about, faqs, privacy) and the PRD.
+ * Links are in-page anchors only.
+ */
+import {
+  BadgeCheck,
+  BarChart3,
+  Bell,
+  BookOpen,
+  Briefcase,
+  Building2,
+  CalendarClock,
+  ClipboardCheck,
+  FileCheck2,
+  FileSpreadsheet,
+  FileText,
+  FolderKanban,
+  GraduationCap,
+  IndianRupee,
+  KanbanSquare,
+  ListChecks,
+  Lock,
+  Megaphone,
+  Presentation,
+  Route,
+  Scale,
+  Search,
+  ShieldCheck,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
 
-/** Live numbers from the logixa.drawlead.com homepage. Never inflate these. */
-export const stats = {
-  asOf: "11 Dec 2026",
-  items: [
-    { value: "24", label: "open roles" },
-    { value: "9", label: "verified employers" },
-    { value: "6", label: "partner colleges" },
-  ],
-};
+export const nav = [
+  { label: "About", href: "#about" },
+  { label: "Benefits", href: "#benefits" },
+  { label: "Who it's for", href: "#who" },
+  { label: "How it works", href: "#how" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
 
 export const announcement = {
   text: "Placement season 2026 is open. Colleges can onboard their students today.",
   cta: "See what colleges get",
-  href: routes.colleges,
+  href: "#colleges",
 };
-
-export const nav = [
-  { label: "Jobs", href: routes.jobs },
-  { label: "Internships", href: routes.internships },
-  { label: "Students", href: routes.students },
-  { label: "Colleges", href: routes.colleges },
-  { label: "Employers", href: routes.employers },
-  { label: "About", href: routes.about },
-  { label: "Contact", href: routes.contact },
-];
 
 export const hero = {
   eyebrow: "Campus recruitment · Employment · Career readiness",
-  sub: "Students find jobs and internships they're eligible for. Employers hire from verified campuses. Placement cells run the whole season in one place.",
+  sub: "Logixa is a job and placement portal that connects students, colleges and employers. Students find jobs and internships, colleges run placement drives, and employers hire verified campus talent.",
+  cardTitle: "Who are you?",
+  cardSub: "Pick your role to see how Logixa works for you.",
   roles: [
-    { label: "I'm a student", note: "One profile, apply free", href: routes.registerStudent },
-    { label: "I'm hiring", note: "Post roles, screen eligible applicants", href: routes.registerCompany },
-    { label: "I run placements", note: "Import students, run drives", href: routes.registerCollege },
+    { label: "I'm a student", note: "Find jobs and track applications", href: "#students", icon: GraduationCap },
+    { label: "I'm hiring", note: "Post roles and screen applicants", href: "#employers", icon: Briefcase },
+    { label: "I run placements", note: "Manage students and drives", href: "#colleges", icon: Building2 },
+  ],
+  cardFoot: "Free for students · Verified employers and colleges",
+};
+
+/** Live numbers from the logixa.drawlead.com homepage. */
+export const stats = {
+  asOf: "11 Dec 2026",
+  items: [
+    { value: "24", label: "Open roles" },
+    { value: "9", label: "Verified employers" },
+    { value: "6", label: "Partner colleges" },
   ],
 };
 
-export const quickFilters = [
-  { label: "Remote", href: routes.remote },
-  { label: "Internships", href: routes.internships },
-  { label: "Freshers", href: routes.jobsMatching("fresher") },
-  { label: "Chennai", href: routes.jobsIn("Chennai") },
-  { label: "Bengaluru", href: routes.jobsIn("Bengaluru") },
-  { label: "Coimbatore", href: routes.jobsIn("Coimbatore") },
-];
-
-export type RoleTab = {
-  id: "students" | "employers" | "colleges" | "trainers";
-  label: string;
-  title: string;
-  comingSoon?: boolean;
-  points: { title: string; body: string }[];
-  cta: { label: string; href: string };
-  more: { label: string; href: string };
+export const whatIs = {
+  title: "What is Logixa?",
+  sub: "A campus recruitment, employment and career-readiness platform. One place for the whole journey from campus to career.",
+  pillars: [
+    {
+      icon: Briefcase,
+      title: "Recruitment",
+      body: "Employers post jobs and internships, screen eligible applicants on one pipeline, run interviews and issue offers.",
+    },
+    {
+      icon: Building2,
+      title: "Campus placements",
+      body: "Colleges manage student records, run placement drives with employers, and track offers and joining by department and batch.",
+    },
+    {
+      icon: Route,
+      title: "Career readiness",
+      body: "Students build one verified profile, apply to roles they're eligible for and follow every application to the offer.",
+    },
+  ],
 };
 
-export const roleTabs: RoleTab[] = [
+export type Card = { icon: LucideIcon; title: string; body: string };
+
+export const benefits: { title: string; sub: string; items: Card[] } = {
+  title: "Why choose Logixa?",
+  sub: "The whole placement season, on one screen.",
+  items: [
+    { icon: IndianRupee, title: "Free for students", body: "Profiles, applications and tracking are free. Students never pay to apply." },
+    { icon: ListChecks, title: "Eligibility built in", body: "Degree, branch, graduation year, CGPA and backlog rules are checked before anyone applies." },
+    { icon: KanbanSquare, title: "One pipeline, end to end", body: "Every candidate moves through the same stages, from application to joining." },
+    { icon: CalendarClock, title: "Interviews without clashes", body: "Panel, online, in-person or campus rounds, with overlaps flagged and reminders sent." },
+    { icon: BadgeCheck, title: "Verified employers and colleges", body: "Companies are reviewed before they publish jobs. Colleges are verified before they run drives." },
+    { icon: BarChart3, title: "Live placement analytics", body: "Placement percentage by department, batch and employer, exportable to CSV or Excel." },
+  ],
+};
+
+export type Audience = {
+  id: "students" | "employers" | "colleges" | "trainers";
+  icon: LucideIcon;
+  title: string;
+  lead: string;
+  uses: string[];
+  tags: string[];
+  soon?: boolean;
+};
+
+export const audiences: Audience[] = [
   {
     id: "students",
-    label: "Students",
-    title: "Your campus-to-career journey, in one place.",
-    points: [
-      { title: "One verified profile", body: "Academics, skills, LeetCode and Codeforces links, and versioned resumes. Your college confirms your record once." },
-      { title: "Know your eligibility first", body: "Each role shows its degree, branch, CGPA and backlog rules. If you don't qualify, you see exactly why." },
-      { title: "Track every application", body: "Follow each one from Applied to Joined, with interview times and offers in one list." },
-      { title: "Free to apply, always", body: "No fee to apply. Training is optional and never a condition for ordinary jobs." },
+    icon: GraduationCap,
+    title: "Students",
+    lead: "Find jobs and internships you're eligible for, and know where every application stands.",
+    uses: [
+      "Build one verified profile with academics, skills, resume, and LeetCode or Codeforces links",
+      "See a role's eligibility rules before you apply, and exactly which one you don't meet",
+      "Track each application from Applied to Joined, and accept or decline offers",
     ],
-    cta: { label: "Create your free profile", href: routes.registerStudent },
-    more: { label: "More for students", href: routes.students },
+    tags: ["Free", "Jobs & internships", "Campus drives"],
   },
   {
     id: "employers",
-    label: "Employers",
-    title: "Hire early talent faster, from verified campuses.",
-    points: [
-      { title: "Post with clear rules", body: "Set degree, branch, year, CGPA and backlog limits, plus mandatory and preferred skills. Only eligible students can apply." },
-      { title: "One applicant pipeline", body: "Shortlist, hold or reject, and move candidates between stages. Your notes stay internal." },
-      { title: "Interviews without clashes", body: "Schedule panel, online or campus rounds. Logixa flags overlaps and sends reminders." },
-      { title: "Offers from templates", body: "Send offers, track versions and see acceptance and joining in one place." },
+    icon: Briefcase,
+    title: "Employers",
+    lead: "Hire early talent faster, from verified campuses.",
+    uses: [
+      "Post jobs with eligibility rules, mandatory and preferred skills and screening questions",
+      "Shortlist, hold or reject on one applicant pipeline, with notes that stay internal",
+      "Schedule interviews and send offers from approved templates",
     ],
-    cta: { label: "Start hiring", href: routes.registerCompany },
-    more: { label: "More for employers", href: routes.employers },
+    tags: ["Applicant tracking", "Interviews", "Offers"],
   },
   {
     id: "colleges",
-    label: "Colleges",
-    title: "Students, drives and outcomes, managed together.",
-    points: [
-      { title: "Bulk student import", body: "Upload your student list as CSV or Excel. Logixa flags rows with errors so you fix only those." },
-      { title: "Academic verification", body: "Confirm CGPA, branch and backlogs once. Employers see verified records." },
-      { title: "Drives and invitations", body: "Create a drive, invite employers and get eligibility-based student lists for each role." },
-      { title: "Your placement policy", body: "Cap offers, set dream-offer thresholds and limit active applications for your own students." },
+    icon: Building2,
+    title: "Colleges",
+    lead: "Run campus placements with less paperwork.",
+    uses: [
+      "Import students from CSV or Excel, with a report of the rows that need fixing",
+      "Verify academics, create placement drives and invite employers",
+      "Set your placement policy and track offers and joining",
     ],
-    cta: { label: "Set up your campus", href: routes.registerCollege },
-    more: { label: "More for colleges", href: routes.colleges },
+    tags: ["Bulk import", "Placement drives", "Analytics"],
   },
   {
     id: "trainers",
-    label: "Trainers",
-    title: "Courses and live projects, with mentors in the loop.",
-    comingSoon: true,
-    points: [
-      { title: "Courses and sessions", body: "Organise modules and lessons, schedule live or recorded sessions and track attendance." },
-      { title: "Live projects", body: "Publish industry projects with milestones, teams and assigned mentors." },
-      { title: "Assess and give feedback", body: "Assignments, quizzes and rubric-based grading, with feedback students can act on." },
-      { title: "Certificates", body: "Recommend students who finish for verifiable completion certificates." },
+    icon: Presentation,
+    title: "Trainers & mentors",
+    lead: "Deliver courses and live industry projects to students.",
+    uses: [
+      "Create courses with lessons, live sessions, assignments and quizzes",
+      "Mentor student teams through project milestones and graded submissions",
+      "Track attendance and recommend students for certificates",
     ],
-    cta: { label: "Talk to us", href: routes.contact },
-    more: { label: "About Logixa", href: routes.about },
+    tags: ["Courses", "Live projects", "Certificates"],
+    soon: true,
   },
 ];
 
-/** PRD §7.3 campus recruitment workflow. */
-export const workflow = [
-  { who: "College", title: "Create a placement drive", body: "Pick the batches, set eligibility and invite employers." },
-  { who: "Employer", title: "Publish eligible roles", body: "Add roles to the drive with degree, branch and CGPA rules." },
-  { who: "College", title: "Verify and notify", body: "Verified students who meet the rules get notified." },
-  { who: "Student", title: "Apply and get shortlisted", body: "Students apply in one click. Recruiters shortlist on the pipeline." },
-  { who: "Employer", title: "Assess and interview", body: "Schedule tests and rounds. Clashes are flagged before invites go out." },
-  { who: "College", title: "Offer and record outcome", body: "The student accepts, the employer confirms joining and the college verifies it." },
+/** Live site: "Four steps to the offer." */
+export const steps = [
+  { title: "Register & verify", body: "Students sign up and verify their email and mobile. Our team verifies employers and colleges.", tag: "Verified accounts" },
+  { title: "Discover & post", body: "Employers post roles with eligibility rules. Students discover jobs and internships that fit them.", tag: "Eligibility checks" },
+  { title: "Apply & interview", body: "Students apply in one click. Recruiters shortlist and schedule interview rounds.", tag: "Clash-free scheduling" },
+  { title: "Offer & join", body: "Offers go out from templates. The student accepts and the college verifies joining.", tag: "Verified placements" },
 ];
 
-export const collegeBand = {
-  eyebrow: "For placement cells",
-  title: "Run campus placements with less paperwork.",
+export const features: { icon: LucideIcon; label: string; soon?: boolean }[] = [
+  { icon: UserRound, label: "Verified student profiles" },
+  { icon: FileText, label: "Resume versions & PDF preview" },
+  { icon: Search, label: "Job & internship search" },
+  { icon: ListChecks, label: "Eligibility checks" },
+  { icon: ClipboardCheck, label: "Application status tracking" },
+  { icon: KanbanSquare, label: "Applicant tracking system" },
+  { icon: CalendarClock, label: "Interview scheduling" },
+  { icon: FileCheck2, label: "Offer letters from templates" },
+  { icon: FileSpreadsheet, label: "Bulk student import (CSV / XLSX)" },
+  { icon: BadgeCheck, label: "Academic verification" },
+  { icon: Megaphone, label: "Placement drives & announcements" },
+  { icon: Scale, label: "Placement policy rules" },
+  { icon: BarChart3, label: "Placement analytics & exports" },
+  { icon: Bell, label: "In-app & email notifications" },
+  { icon: Lock, label: "Role-based access" },
+  { icon: ShieldCheck, label: "Secure document storage" },
+  { icon: FolderKanban, label: "Live industry projects", soon: true },
+  { icon: BookOpen, label: "Training & certificates", soon: true },
+];
+
+export const about = {
+  intro:
+    "Logixa is a campus recruitment, employment and career-readiness platform built by the Logixa team, who also run IT services, staffing and lead generation. It brings recruitment, internships and placement management together, so students, colleges and employers work on the same record.",
+  quote: "From campus to career, on one platform.",
   points: [
-    { title: "Bulk import, CSV or XLSX", body: "With a per-row error report." },
-    { title: "Academic verification", body: "CGPA, branch, backlogs, batch." },
-    { title: "Placement policy rules", body: "Offer caps and dream-offer thresholds." },
-    { title: "Offer and joining tracking", body: "Employer confirms, you verify." },
+    { icon: Route, title: "What we set out to do", body: "Simplify and digitise campus recruitment, and track students from registration to employment." },
+    { icon: GraduationCap, title: "For students", body: "Connect directly with employers, free, with a clear view of every application." },
+    { icon: Building2, title: "For colleges", body: "Manage placement activity and outcomes with reports by department and batch." },
+    { icon: ShieldCheck, title: "Trust, by design", body: "Verified organisations and role-based access. Built to follow India's DPDP Act, 2023." },
   ],
 };
 
-export const trust = {
-  verification: [
-    { title: "Employers are reviewed before they publish", body: "New companies can save drafts, but nothing goes live until the company is verified." },
-    { title: "Colleges are verified before running drives", body: "Only verified institutions can invite employers or add students." },
-    { title: "Students verify email and mobile", body: "One-time codes on sign-up. The college confirms enrolment before campus drives." },
-    { title: "Placements are confirmed twice", body: "The employer confirms joining, then the placement officer verifies it." },
-  ],
-  data: [
-    { title: "Employers see your profile only when you apply", body: "No browsing of student profiles by default." },
-    { title: "Your college sees what you choose to share", body: "Control it in Settings → Privacy." },
-    { title: "Recruiter notes stay internal", body: "You see your status history, never private notes." },
-    { title: "Built to follow the DPDP Act, 2023", body: "Private file storage, short-lived download links, audit-logged admin actions." },
-  ],
-};
-
-/** From logixa.drawlead.com/faqs. */
+/** From logixa.drawlead.com/faqs */
 export const faqs = [
   { q: "What is Logixa?", a: "A campus recruitment, employment and career-readiness platform. Students find jobs and internships, colleges run placement drives and track outcomes, and employers post roles and hire." },
   { q: "Is Logixa free for students?", a: "Yes. Your profile, applications and tracking are free. Optional training may come later, and buying it is never required to apply for ordinary jobs." },
   { q: "How do I register as a student?", a: "Choose Student, enter your details and college, then verify your email and mobile with a one-time code. Your college confirms your enrolment before you can join its campus drives." },
   { q: "Why can't I apply to some jobs?", a: "Employers set eligibility rules such as degree, branch, graduation year, minimum CGPA and backlogs, and your college may have placement rules. The job page tells you which one you don't meet." },
+  { q: "Who can see my profile and documents?", a: "Employers see your profile and resume only when you apply to their job. Your college sees your applications only if you choose to share them." },
   { q: "How do colleges onboard their students?", a: "Import students from CSV or Excel, add them one by one, or let them self-register and verify. Imported students get an email invitation to activate their account." },
-  { q: "Why is my company pending verification?", a: "We review new employers before they publish jobs, to keep fraudulent listings out. You can save drafts meanwhile, and uploading your registration documents speeds things up." },
-  { q: "Do employers have to provide training or live projects?", a: "No. Taking part is voluntary. Logixa runs training and live projects independently." },
+  { q: "Why is a company pending verification?", a: "We review new employers before they publish jobs, to keep fraudulent listings out. Companies can save drafts meanwhile, and uploading registration documents speeds things up." },
+  { q: "Are live projects and training available?", a: "They're coming soon. They will always be optional: you never need to buy or finish training to apply for a job." },
 ];
+
+export const contact = {
+  title: "Get in touch",
+  sub: "Questions about onboarding a college, hiring on Logixa or your account? We're here to help.",
+  cards: [
+    { icon: GraduationCap, title: "Students", body: "Most answers are in the FAQ above. Signed-in students can raise a ticket from Help & Support." },
+    { icon: Building2, title: "Colleges", body: "We'll help you import your students and set up your first placement drive." },
+    { icon: Briefcase, title: "Employers", body: "Company verification usually takes a few working days after you sign up." },
+  ],
+};
 
 export const footer = {
   tagline: "Campus recruitment, employment & career readiness. Jobs, internships and campus placements on one platform.",
   columns: [
-    { title: "Opportunities", links: [
-      { label: "Jobs", href: routes.jobs },
-      { label: "Internships", href: routes.internships },
-      { label: "Remote jobs", href: routes.remote },
+    { title: "Quick links", links: [
+      { label: "About", href: "#about" },
+      { label: "Benefits", href: "#benefits" },
+      { label: "How it works", href: "#how" },
+      { label: "FAQ", href: "#faq" },
     ] },
-    { title: "For you", links: [
-      { label: "Students", href: routes.students },
-      { label: "Colleges", href: routes.colleges },
-      { label: "Employers", href: routes.employers },
-      { label: "Post a job", href: routes.registerCompany },
+    { title: "Who it's for", links: [
+      { label: "Students", href: "#students" },
+      { label: "Employers", href: "#employers" },
+      { label: "Colleges", href: "#colleges" },
+      { label: "Trainers", href: "#trainers" },
     ] },
-    { title: "Company", links: [
-      { label: "About", href: routes.about },
-      { label: "Contact", href: routes.contact },
-      { label: "FAQs", href: routes.faqs },
-      { label: "Help center", href: routes.help },
-    ] },
-    { title: "Legal", links: [
-      { label: "Privacy policy", href: routes.privacy },
-      { label: "Terms of service", href: routes.terms },
+    { title: "Platform", links: [
+      { label: "Features", href: "#features" },
+      { label: "Contact", href: "#contact" },
     ] },
   ],
 };

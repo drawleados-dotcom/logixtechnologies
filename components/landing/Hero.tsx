@@ -1,65 +1,61 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { hero, stats } from "@/data/content";
-import { SearchBar } from "./SearchBar";
-import { TrackerPreview } from "./TrackerPreview";
-import { Container, Eyebrow } from "./ui";
+import { Card, Container, Eyebrow } from "./ui";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="border-b border-hairline">
-      <Container className="grid items-center gap-12 pb-16 pt-10 md:pb-20 md:pt-16 lg:grid-cols-[1.15fr_0.85fr] xl:gap-16">
-        <div>
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <h1 id="hero-title" className="mt-4 text-4xl font-extrabold text-navy md:text-6xl">
-            From campus to{" "}
-            <span className="font-accent text-[1.12em] font-normal italic tracking-normal text-blue">career</span>, on one
-            platform.
-          </h1>
-          <p className="mt-5 max-w-xl text-base text-muted md:text-lg">{hero.sub}</p>
+    <section aria-labelledby="hero-title" className="pb-20 pt-14 md:pb-24 md:pt-20">
+      <Container className="text-center">
+        <Eyebrow>{hero.eyebrow}</Eyebrow>
+        <h1
+          id="hero-title"
+          className="mx-auto mt-6 max-w-4xl text-[2.75rem] font-medium leading-[1.04] text-ink sm:text-6xl xl:text-[4.6rem]"
+        >
+          From campus to <span className="text-teal">career</span>, on one platform.
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-base text-muted md:text-lg">{hero.sub}</p>
 
-          <div className="mt-8 max-w-2xl">
-            <SearchBar />
-          </div>
-
-          <ul className="mt-8 grid max-w-2xl gap-2 sm:grid-cols-3">
-            {hero.roles.map((r) => (
-              <li key={r.label}>
+        <Card className="mx-auto mt-12 max-w-md p-6 text-left shadow-[var(--shadow-lift)] md:p-8">
+          <h2 className="text-center text-2xl font-semibold text-ink">{hero.cardTitle}</h2>
+          <p className="mt-1.5 text-center text-sm text-muted">{hero.cardSub}</p>
+          <ul className="mt-6 space-y-2.5">
+            {hero.roles.map((r, i) => (
+              <li key={r.href}>
                 <a
                   href={r.href}
-                  className="group flex h-full flex-col rounded-xl border border-hairline px-4 py-3 transition-colors hover:border-blue"
+                  className={`group flex items-center gap-4 rounded-2xl px-4 py-3.5 transition-colors ${
+                    i === 0 ? "bg-primary text-white hover:bg-primary/90" : "bg-muted-bg text-ink hover:bg-accent"
+                  }`}
                 >
-                  <span className="flex items-center justify-between text-sm font-semibold text-navy">
-                    {r.label}
-                    <ArrowUpRight
-                      aria-hidden
-                      className="size-4 text-blue transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
+                  <span
+                    aria-hidden
+                    className={`grid size-10 shrink-0 place-items-center rounded-xl ${
+                      i === 0 ? "bg-white/15" : "bg-white text-primary"
+                    }`}
+                  >
+                    <r.icon className="size-5" strokeWidth={1.75} />
                   </span>
-                  <span className="mt-0.5 text-xs text-muted">{r.note}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">{r.label}</span>
+                    <span className={`block text-xs ${i === 0 ? "text-white/75" : "text-muted"}`}>{r.note}</span>
+                  </span>
+                  <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-center text-xs text-muted">{hero.cardFoot}</p>
+        </Card>
 
-          <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4">
-            <dl className="flex gap-8">
-              {stats.items.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse">
-                  <dt className="text-sm text-muted">{s.label}</dt>
-                  <dd className="font-display text-2xl font-bold text-navy md:text-4xl">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="flex items-center gap-2 pb-1 text-xs text-muted">
-              <span aria-hidden className="size-1.5 rounded-full bg-teal" />
-              Live on Logixa, {stats.asOf}
-            </p>
-          </div>
-        </div>
-
-        <div className="mx-auto w-full max-w-md lg:max-w-none">
-          <TrackerPreview />
-        </div>
+        <dl className="mx-auto mt-12 grid max-w-2xl grid-cols-3 divide-x divide-hairline">
+          {stats.items.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse justify-end px-2">
+              <dt className="mt-1 text-xs text-muted sm:text-sm">{s.label}</dt>
+              <dd className="font-display text-3xl font-semibold text-navy md:text-4xl">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-xs text-muted">Live on Logixa, {stats.asOf}</p>
       </Container>
     </section>
   );

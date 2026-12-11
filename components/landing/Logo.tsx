@@ -5,7 +5,7 @@ import mark from "@/public/brand/logixa-mark.png";
 export function Logo({ onNavy = false, priority = false }: { onNavy?: boolean; priority?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <span className={onNavy ? "grid size-10 place-items-center rounded-lg bg-white p-1" : "grid size-10 place-items-center"}>
+      <span className={onNavy ? "grid size-10 place-items-center rounded-xl bg-white p-1" : "grid size-10 place-items-center"}>
         <Image src={mark} alt="" width={40} height={40} className="h-auto w-full" priority={priority} />
       </span>
       <span className="sr-only">Logixa</span>

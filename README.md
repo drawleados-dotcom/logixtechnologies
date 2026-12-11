@@ -1,6 +1,8 @@
 # Logixa landing page
 
-The public landing page for [Logixa](https://logixa.drawlead.com/), built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and lucide-react.
+A static landing page for [Logixa](https://logixa.drawlead.com/). It explains what the platform is, who it's for, how each group uses it, its benefits, how it works, its features, the team and an FAQ. It's built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and lucide-react.
+
+All buttons and links jump to sections on the page; nothing links out to the live app.
 
 ## Run it
 
@@ -17,18 +19,11 @@ npm run lint
 
 | Path | What |
 |---|---|
-| `app/page.tsx` | The page, composed of the sections below |
-| `components/landing/` | One file per section, plus `ui.tsx` (shared pieces) and `previews.tsx` (HTML product previews) |
-| `data/jobs.ts` | Job listings, copied from the live site on 11 Dec 2026. Swap for the jobs API when available. |
-| `data/content.ts` | Section copy, the live stats, FAQs and footer links |
-| `lib/links.ts` | Every link to the live app. Set `NEXT_PUBLIC_LOGIXA_URL` to change the host. `JOB_PARAMS` holds the `/jobs` query-parameter names. |
-| `app/globals.css` | Design tokens: colours sampled from the logo, the type scale and breakpoints |
+| `app/page.tsx` | Page order: Hero → What is Logixa → Benefits → Who it's for → How it works → Features → About → FAQ → CTA → Contact |
+| `data/content.ts` | All the copy: hero, stats, benefits, audiences, steps, features, about, FAQs, contact and footer. Edit text here. |
+| `components/landing/` | `Hero`, `Sections` (most sections), `Faq`, `Nav`, `Footer`, `AnnouncementBar`, `Logo`, and shared pieces in `ui.tsx` |
+| `app/globals.css` | Design tokens copied from the live site: Plus Jakarta Sans and Inter, navy `#062574` / `#01206F`, teal `#029785`, page background `#EFF1F6`, 1rem radius |
 | `scripts/brand-assets.mjs` | Regenerates the transparent mark, favicon, apple icon and OG image from `public/brand/logixa-logo.png` |
-| `scripts/screenshots.mjs` | Takes full-page Playwright screenshots at 1440/1200/1024/768/390 and reports horizontal overflow |
-| `RESEARCH.md` | Research notes, design decisions and open questions |
+| `scripts/screenshots.mjs` | Takes full-page screenshots at 1440/1200/1024/768/390 and reports horizontal overflow |
 
-## Keep in mind
-
-- **Stats** (24 roles, 9 employers, 6 colleges) and **listings** are a snapshot. Update `data/` or wire them to the API.
-- The `q` and `location` query parameters on `/jobs` are assumptions; only `mode=REMOTE` is confirmed.
-- Product previews use made-up data and are labelled "Sample data" on the page.
+The stats (24 roles, 9 employers, 6 colleges) are a snapshot from 11 Dec 2026. Update them in `data/content.ts`.

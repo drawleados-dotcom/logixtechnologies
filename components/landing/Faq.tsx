@@ -3,29 +3,25 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { faqs } from "@/data/content";
-import { routes } from "@/lib/links";
-import { Container, SectionHeading } from "./ui";
+import { Container, SectionHeader } from "./ui";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section aria-labelledby="faq-title" className="border-t border-hairline bg-surface py-20 md:py-28">
-      <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-        <div>
-          <SectionHeading eyebrow="FAQ" title={<span id="faq-title">Questions, answered.</span>} />
-          <p className="mt-4 text-sm text-muted">
-            More in the{" "}
-            <a href={routes.help} className="font-semibold text-blue hover:underline">Help center</a> and{" "}
-            <a href={routes.faqs} className="font-semibold text-blue hover:underline">all FAQs</a>.
-          </p>
-        </div>
-
-        <div className="divide-y divide-hairline border-y border-hairline">
+    <section aria-labelledby="faq-title" id="faq" className="pb-20 md:pb-24">
+      <Container>
+        <SectionHeader id="faq-title" eyebrow="FAQ" title="Questions, answered." />
+        <div className="mx-auto mt-12 max-w-3xl space-y-3">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q}>
+              <div
+                key={f.q}
+                className={`rounded-2xl border bg-white transition-shadow ${
+                  isOpen ? "border-hairline shadow-[var(--shadow-card)]" : "border-hairline"
+                }`}
+              >
                 <h3>
                   <button
                     type="button"
@@ -33,13 +29,17 @@ export function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-a-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-sans text-base font-semibold tracking-normal text-navy hover:text-blue"
+                    className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left font-sans text-base font-semibold tracking-normal text-ink"
                   >
                     {f.q}
-                    <Plus
+                    <span
                       aria-hidden
-                      className={`size-5 shrink-0 text-blue transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
-                    />
+                      className={`grid size-8 shrink-0 place-items-center rounded-full transition-colors ${
+                        isOpen ? "bg-primary text-white" : "bg-accent text-primary"
+                      }`}
+                    >
+                      <Plus className={`size-4 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} />
+                    </span>
                   </button>
                 </h3>
                 <div
@@ -47,7 +47,7 @@ export function Faq() {
                   role="region"
                   aria-labelledby={`faq-q-${i}`}
                   hidden={!isOpen}
-                  className="pb-5 pr-10 text-sm text-muted"
+                  className="px-6 pb-5 pr-16 text-sm leading-relaxed text-muted"
                 >
                   {f.a}
                 </div>

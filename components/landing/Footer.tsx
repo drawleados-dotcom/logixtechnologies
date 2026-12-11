@@ -1,20 +1,18 @@
 import { footer } from "@/data/content";
-import { routes } from "@/lib/links";
 import { Logo } from "./Logo";
 import { Container } from "./ui";
 
 export function Footer() {
   return (
     <footer className="on-navy bg-navy text-white">
-      <Container className="grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]">
+      <Container className="grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
-          <a href={routes.home} className="inline-block rounded-md">
+          <a href="#top" className="inline-block rounded-md">
             <Logo onNavy />
           </a>
-          <p className="mt-5 text-sm text-white/75">{footer.tagline}</p>
-          <p className="mt-4 font-accent text-lg italic text-white">From campus to career, on one platform.</p>
+          <p className="mt-5 text-sm leading-relaxed text-white/75">{footer.tagline}</p>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {footer.columns.map((col) => (
             <div key={col.title}>
               <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{col.title}</h2>
@@ -34,7 +32,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-wrap justify-between gap-2 py-6 text-xs text-white/60">
           <p>© 2026 Logixa. All rights reserved.</p>
-          <p>Free for students · Verified employers and colleges</p>
+          <p>From campus to career, on one platform.</p>
         </Container>
       </div>
     </footer>
