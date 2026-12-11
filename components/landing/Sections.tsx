@@ -2,10 +2,10 @@ import { ArrowRight, CalendarClock, Check, Globe, MapPin, Phone, Quote, Triangle
 import Image, { type StaticImageData } from "next/image";
 import campus from "@/public/images/campus.jpg";
 import classroom from "@/public/images/classroom.jpg";
-import friends from "@/public/images/friends-walking.jpg";
+import graduation from "@/public/images/graduation.jpg";
 import handshake from "@/public/images/interview-handshake.jpg";
 import lecture from "@/public/images/lecture.jpg";
-import studying from "@/public/images/students-studying.jpg";
+import studying from "@/public/images/students-laptop.jpg";
 import teamCafe from "@/public/images/team-cafe.jpg";
 import teamLaptop from "@/public/images/team-laptop.jpg";
 import mark from "@/public/brand/logixa-mark.png";
@@ -80,7 +80,7 @@ export function Benefits() {
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto]">
           {/* Large photo tile */}
           <article className="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] md:col-span-2 lg:row-span-2">
-            <Image src={studying} alt="Two students reading a book together" fill placeholder="blur" sizes="(min-width: 1024px) 50vw, 95vw" className="object-cover" />
+            <Image src={studying} alt="Three students studying with a laptop and books on a campus lawn" fill placeholder="blur" sizes="(min-width: 1024px) 50vw, 95vw" className="object-cover" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(1,32,111,0.92))]" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-white md:p-9">
               <span className="inline-flex rounded-full bg-teal px-3 py-1 text-xs font-semibold">₹0 to apply</span>
@@ -357,7 +357,7 @@ export function CtaBand() {
     <section aria-labelledby="cta-title" className="py-20 md:py-28">
       <Container>
         <div className="on-navy relative overflow-hidden rounded-[2rem] text-white">
-          <Image src={friends} alt="" fill placeholder="blur" sizes="95vw" className="object-cover object-[50%_40%]" />
+          <Image src={graduation} alt="" fill placeholder="blur" sizes="95vw" className="object-cover object-[50%_35%]" />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(1,32,111,0.96)_0%,rgba(1,32,111,0.85)_45%,rgba(1,32,111,0.35)_100%)]" />
           <div className="relative max-w-xl px-7 py-16 md:px-14 md:py-24">
             <h2 id="cta-title" className="text-3xl font-medium md:text-5xl">Ready to get started?</h2>

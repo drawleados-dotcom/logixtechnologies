@@ -47,7 +47,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-wrap justify-between gap-2 py-6 text-xs text-white/60">
           <p>© 2026 Logixa. All rights reserved.</p>
-          <p>Photos from Unsplash</p>
+          <p>Photos from Unsplash and Pexels</p>
         </Container>
       </div>
     </footer>

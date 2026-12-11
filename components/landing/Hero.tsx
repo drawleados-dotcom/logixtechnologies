@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, Check } from "lucide-react";
 import Image from "next/image";
 import graduate from "@/public/images/graduate.jpg";
-import students from "@/public/images/hero-students.jpg";
+import students from "@/public/images/hero-kharagpur.jpg";
 import { hero, stats } from "@/data/content";
 import { Button, Container, Eyebrow } from "./ui";
 
@@ -47,12 +47,12 @@ export function Hero() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-[var(--shadow-lift)]">
             <Image
               src={students}
-              alt="A group of smiling college students sitting together outdoors"
+              alt="Three smiling college students standing together on a green university campus"
               fill
               priority
               placeholder="blur"
               sizes="(min-width: 1024px) 40vw, 90vw"
-              className="object-cover object-[50%_70%]"
+              className="object-cover object-[46%_50%]"
             />
           </div>
 
