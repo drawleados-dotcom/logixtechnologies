@@ -1,4 +1,4 @@
-import { footer } from "@/data/content";
+import { company, footer } from "@/data/content";
 import { Logo } from "./Logo";
 import { Container } from "./ui";
 
@@ -11,6 +11,21 @@ export function Footer() {
             <Logo onNavy />
           </a>
           <p className="mt-5 text-sm leading-relaxed text-white/75">{footer.tagline}</p>
+          <address className="mt-6 space-y-1 text-sm not-italic text-white/75">
+            <span className="block font-semibold text-white">{company.name}</span>
+            <span className="block">{company.addressLines.join(" ")}</span>
+            <span className="block pt-2">
+              {company.phones.map((p, i) => (
+                <span key={p.href}>
+                  {i > 0 && " · "}
+                  <a href={p.href} className="text-white hover:underline">{p.label}</a>
+                </span>
+              ))}
+            </span>
+            <a href={company.website.href} target="_blank" rel="noopener noreferrer" className="block text-white hover:underline">
+              {company.website.label}
+            </a>
+          </address>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {footer.columns.map((col) => (
@@ -32,7 +47,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-wrap justify-between gap-2 py-6 text-xs text-white/60">
           <p>© 2026 Logixa. All rights reserved.</p>
-          <p>From campus to career, on one platform.</p>
+          <p>Photos from Unsplash</p>
         </Container>
       </div>
     </footer>

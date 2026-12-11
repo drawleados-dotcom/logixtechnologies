@@ -176,25 +176,49 @@ export const steps = [
   { title: "Offer & join", body: "Offers go out from templates. The student accepts and the college verifies joining.", tag: "Verified placements" },
 ];
 
-export const features: { icon: LucideIcon; label: string; soon?: boolean }[] = [
-  { icon: UserRound, label: "Verified student profiles" },
-  { icon: FileText, label: "Resume versions & PDF preview" },
-  { icon: Search, label: "Job & internship search" },
-  { icon: ListChecks, label: "Eligibility checks" },
-  { icon: ClipboardCheck, label: "Application status tracking" },
-  { icon: KanbanSquare, label: "Applicant tracking system" },
-  { icon: CalendarClock, label: "Interview scheduling" },
-  { icon: FileCheck2, label: "Offer letters from templates" },
-  { icon: FileSpreadsheet, label: "Bulk student import (CSV / XLSX)" },
-  { icon: BadgeCheck, label: "Academic verification" },
-  { icon: Megaphone, label: "Placement drives & announcements" },
-  { icon: Scale, label: "Placement policy rules" },
-  { icon: BarChart3, label: "Placement analytics & exports" },
-  { icon: Bell, label: "In-app & email notifications" },
+export type Feature = { icon: LucideIcon; label: string };
+
+export const featureGroups: { title: string; items: Feature[] }[] = [
+  {
+    title: "For students",
+    items: [
+      { icon: UserRound, label: "Verified student profiles" },
+      { icon: FileText, label: "Resume versions & PDF preview" },
+      { icon: Search, label: "Job & internship search" },
+      { icon: ListChecks, label: "Eligibility checks" },
+      { icon: ClipboardCheck, label: "Application status tracking" },
+    ],
+  },
+  {
+    title: "For employers",
+    items: [
+      { icon: KanbanSquare, label: "Applicant tracking system" },
+      { icon: CalendarClock, label: "Interview scheduling" },
+      { icon: FileCheck2, label: "Offer letters from templates" },
+      { icon: Bell, label: "In-app & email notifications" },
+      { icon: BarChart3, label: "Recruitment analytics" },
+    ],
+  },
+  {
+    title: "For colleges",
+    items: [
+      { icon: FileSpreadsheet, label: "Bulk student import (CSV / XLSX)" },
+      { icon: BadgeCheck, label: "Academic verification" },
+      { icon: Megaphone, label: "Placement drives & announcements" },
+      { icon: Scale, label: "Placement policy rules" },
+      { icon: BarChart3, label: "Placement analytics & exports" },
+    ],
+  },
+];
+
+export const platformBasics: Feature[] = [
   { icon: Lock, label: "Role-based access" },
   { icon: ShieldCheck, label: "Secure document storage" },
-  { icon: FolderKanban, label: "Live industry projects", soon: true },
-  { icon: BookOpen, label: "Training & certificates", soon: true },
+];
+
+export const comingSoon: Feature[] = [
+  { icon: FolderKanban, label: "Live industry projects" },
+  { icon: BookOpen, label: "Training & certificates" },
 ];
 
 export const about = {
@@ -220,6 +244,16 @@ export const faqs = [
   { q: "Why is a company pending verification?", a: "We review new employers before they publish jobs, to keep fraudulent listings out. Companies can save drafts meanwhile, and uploading registration documents speeds things up." },
   { q: "Are live projects and training available?", a: "They're coming soon. They will always be optional: you never need to buy or finish training to apply for a job." },
 ];
+
+export const company = {
+  name: "Logixa Technologies",
+  addressLines: ["Sandhya Techno 1,", "Khajaguda - Nanakramguda Rd, Radhe Nagar,", "Rai Durg, Hyderabad, Telangana - 500104"],
+  website: { label: "www.logixtechnologies.com", href: "https://www.logixtechnologies.com" },
+  phones: [
+    { label: "+91 83320 00600", href: "tel:+918332000600" },
+    { label: "+91 73820 00500", href: "tel:+917382000500" },
+  ],
+};
 
 export const contact = {
   title: "Get in touch",
