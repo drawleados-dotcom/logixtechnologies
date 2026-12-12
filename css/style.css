@@ -228,6 +228,41 @@ p { text-wrap: pretty; }
 @media (min-width: 768px) { .hero__lead { font-size: 1.125rem; } }
 .hero__actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 
+/* Join card (hero call to action) */
+.join-card {
+  margin-top: 2.25rem; max-width: 30rem; padding: 1.75rem;
+  border-radius: var(--radius-lg); background: var(--white);
+  box-shadow: var(--shadow-lift), 0 0 0 1px rgba(17, 24, 44, .04);
+  text-align: center;
+}
+@media (min-width: 640px) { .join-card { padding: 2rem; } }
+.join-card__title { font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+@media (min-width: 640px) { .join-card__title { font-size: 1.75rem; } }
+.join-card__sub { margin-top: .5rem; font-size: .9375rem; color: var(--muted); }
+.join-card__btn {
+  margin-top: 1.5rem; display: flex; align-items: center; justify-content: center; gap: .75rem;
+  height: 3.25rem; padding: 0 1.25rem; border-radius: 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--blue));
+  color: var(--white); font-size: 1rem; font-weight: 600;
+  box-shadow: 0 10px 24px -12px rgba(6, 37, 116, .6);
+  transition: transform .2s, box-shadow .2s;
+}
+.join-card__btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(6, 37, 116, .7); }
+.join-card__logo { display: grid; place-items: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 50%; background: var(--white); padding: .25rem; }
+.join-card__arrow { transition: transform .2s; }
+.join-card__btn:hover .join-card__arrow { transform: translateX(3px); }
+.join-card__proof {
+  margin-top: 1.25rem; display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--page);
+  text-align: left;
+}
+.avatars { display: flex; flex-shrink: 0; }
+.avatars img { width: 2.25rem; height: 2.25rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--white); }
+.avatars img + img { margin-left: -.625rem; }
+.join-card__proof strong { display: block; font-size: .9375rem; font-weight: 600; color: var(--ink); }
+.join-card__proof em { display: block; font-size: .8125rem; color: var(--teal-ink); }
+.join-card__foot { margin-top: 1.25rem; font-size: .75rem; font-style: italic; color: var(--muted); }
+
 .stats { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); max-width: 28rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .stats dt { font-size: .875rem; color: var(--muted); }
