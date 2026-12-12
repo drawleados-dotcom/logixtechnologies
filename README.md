@@ -1,29 +1,36 @@
 # Logixa landing page
 
-A static landing page for [Logixa](https://logixa.drawlead.com/). It explains what the platform is, who it's for, how each group uses it, its benefits, how it works, its features, the team and an FAQ. It's built with Next.js 16 (App Router), TypeScript, Tailwind CSS 4 and lucide-react.
+A static landing page for [Logixa](https://logixa.drawlead.com/), written in plain **HTML, CSS and JavaScript**. It has no framework and no build step.
 
-All buttons and links jump to sections on the page; nothing links out to the live app.
+## View it
 
-## Run it
+- **Quickest:** double-click `index.html` to open it in your browser.
+- **Local server** (needed to test on your phone over Wi-Fi), with Node installed:
+  ```bash
+  npm start          # http://localhost:3000
+  ```
 
-Needs Node 20 or newer.
-
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run lint
-```
-
-## Where things live
+## Files
 
 | Path | What |
 |---|---|
-| `app/page.tsx` | Page order: Hero → What is Logixa → Benefits → Who it's for → How it works → Features → About → FAQ → CTA → Contact |
-| `data/content.ts` | All the copy: hero, stats, benefits, audiences, steps, features, about, FAQs, contact and footer. Edit text here. |
-| `components/landing/` | `Hero`, `Sections` (most sections), `Faq`, `Nav`, `Footer`, `AnnouncementBar`, `Logo`, and shared pieces in `ui.tsx` |
-| `app/globals.css` | Design tokens copied from the live site: Plus Jakarta Sans and Inter, navy `#062574` / `#01206F`, teal `#029785`, page background `#EFF1F6`, 1rem radius |
-| `scripts/brand-assets.mjs` | Regenerates the transparent mark, favicon, apple icon and OG image from `public/brand/logixa-logo.png` |
-| `scripts/screenshots.mjs` | Takes full-page screenshots at 1440/1200/1024/768/390 and reports horizontal overflow |
+| `index.html` | The whole page. Each section is marked with a `<!-- ===== Section ===== -->` comment. Edit text here. |
+| `css/style.css` | All styles. Colours and fonts are variables at the top (`:root`), matching logixa.drawlead.com: Plus Jakarta Sans + Inter, navy `#062574` / `#01206F`, teal `#029785`. |
+| `js/main.js` | Sticky header style, mobile menu, FAQ accordion, footer year. The page still works without JavaScript. |
+| `images/` | Photos from Pexels (full size, plus `-1200` / `-800` copies for phones). `images/brand/` holds the logo, favicon and share image. |
+| `scripts/` | Optional helpers: `serve.mjs` (local server), `prepare-photos.mjs` (crop/resize photos), `brand-assets.mjs` (logo, favicon, share image), `screenshots.mjs` and `console-check.mjs` (checks). |
 
-The stats (24 roles, 9 employers, 6 colleges) are a snapshot from 11 Dec 2026. Update them in `data/content.ts`.
+## Icons
+
+Icons are [Lucide](https://lucide.dev) SVGs in a sprite at the top of `index.html`. Use one with:
+
+```html
+<svg class="icon"><use href="#i-check"></use></svg>
+```
+
+To add an icon, copy its `<path>` elements from lucide.dev into a new `<symbol id="i-name" viewBox="0 0 24 24">` in the sprite.
+
+## Notes
+
+- The stats (24 roles, 9 employers, 6 colleges) are a snapshot from 11 Dec 2026. Update them in the hero section of `index.html`.
+- The Open Graph share image uses a relative path. Once the site has a domain, change `og:image` to a full URL.
